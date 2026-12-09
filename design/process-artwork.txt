@@ -1,0 +1,7 @@
+The two process photographs were recreated with built-in ImageGen using their original low-resolution crops as pose references.
+
+public/images/process-build.webp
+Prompt: Recreate this small reference photograph as a sharp, detailed, high-resolution landscape editorial photograph for a process card. Preserve the reference subject, glasses, olive corduroy suit, pale yellow shirt, swept brown hair, and the gesture of presenting with one hand while holding a tablet. Waist-up three-quarter view from slightly below. Center the man with headroom and relaxed space on both sides. Rich clear blue sky with a few white clouds along the bottom. Bright natural daylight. No border, words, watermark or design elements.
+
+public/images/process-launch.webp
+Prompt: Recreate this small reference as a high-resolution, tack-sharp studio campaign photograph, landscape 3:2. Centered three-quarter-length man with neatly swept brown hair, dark glasses, an olive corduroy suit and pale yellow shirt standing confidently with his arms crossed, head held high. Keep generous space around his shoulders and a little above his head. Isolate him visually against saturated clear blue sky with a few low white clouds. Preserve the original pose and campaign palette. Crisp natural sunlit features and detailed fabric texture. No text, border, watermark or other objects.
