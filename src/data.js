@@ -20,6 +20,16 @@ export const cards = [
   {title:"Branding", body:"Put your positioning into words, colour, type and imagery. Give your team a guide they can use on the very next brief.", image:"/images/brand.jpg", tint:"#8756df", icon:"spark"},
 ];
 
+export function serviceSlug(title) {
+  return title.toLowerCase().replaceAll(" ", "-");
+}
+export function servicePath(title) {
+  return "/services/" + serviceSlug(title);
+}
+export function serviceBySlug(slug) {
+  return cards.find(card => serviceSlug(card.title) === slug);
+}
+
 export const audiences = [
   {title:"Business Owners",body:"Make it easier for local customers to find you, see what you offer and get in touch.",tint:"#a65bed",icon:"briefcase"},
   {title:"Startup Founders",body:"Take the first version of your product from a sketch to a working experience.",tint:"#15bce6",icon:"flag"},

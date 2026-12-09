@@ -14,7 +14,7 @@ function openEnquiryDraft(event) {
   window.location.href = "mailto:hello@seacliff.ltd?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message);
 }
 
-export default function Contact() {
+export default function Contact({preset="General enquiry"}) {
   return <section className="contact" id="contact" aria-labelledby="enquiry-heading">
     <div className="section-shell contact-panel">
       <div className="contact-clouds sky-section" aria-hidden="true"><Clouds/></div>
@@ -25,7 +25,7 @@ export default function Contact() {
           <label>Your name<input type="text" name="name" autoComplete="name" maxLength="100" required/></label>
           <label>Email address<input type="email" name="email" autoComplete="email" maxLength="254" required/></label>
           <label className="field-wide">Service
-            <select name="service" defaultValue="General enquiry">
+            <select name="service" defaultValue={preset}>
               <option>General enquiry</option>
               {cards.map(({title}) => <option key={title}>{title}</option>)}
             </select>

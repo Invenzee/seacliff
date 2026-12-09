@@ -13,13 +13,21 @@ import Faq from "./components/Faq";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Legal from "./pages/Legal";
+import AboutPage from "./pages/AboutPage";
+import ServicePage from "./pages/ServicePage";
+import { serviceBySlug } from "./data";
 
 function currentPath() {
   return window.location.pathname.replace(/\/+$/, "") || "/";
 }
 
+function serviceFromPath(path) {
+  if (!path.startsWith("/services/")) return null;
+  return serviceBySlug(path.slice("/services/".length));
+}
+
 function isAppPage(path) {
-  return path === "/" || path === "/privacy-policy" || path === "/terms-conditions";
+  return path === "/" || path === "/about" || path === "/privacy-policy" || path === "/terms-conditions" || Boolean(serviceFromPath(path));
 }
 
 export default function App() {
@@ -54,6 +62,9 @@ export default function App() {
       document.removeEventListener("click", onClick);
     };
   }, []);
+  if (path === "/about") return <AboutPage/>;
+  const service = serviceFromPath(path);
+  if (service) return <ServicePage card={service} key={service.title}/>;
   if (path === "/privacy-policy") return <Legal doc="privacy"/>;
   if (path === "/terms-conditions") return <Legal doc="terms"/>;
   return <Home/>;
